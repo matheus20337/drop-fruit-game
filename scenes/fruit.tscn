@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yvtr8"]
 size = Vector2(40.5, 48)
 
-[node name="Fruit" type="Area2D" groups=["Fruta"]]
+[node name="Fruit" type="Area2D"]
 collision_layer = 2
 script = ExtResource("1_yvtr8")
 

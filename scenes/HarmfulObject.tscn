@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://bn6f1mx334plx"]
+
+[ext_resource type="Script" uid="uid://ingstjpilphn" path="res://scripts/HarmfulObject.cs" id="1_6y6fd"]
+[ext_resource type="Texture2D" uid="uid://bpmytkkt2dwph" path="res://assets/Harmful/anvil.png" id="2_uibou"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yvtr8"]
+size = Vector2(40.5, 48)
+
+[node name="HarmfulObject" type="Area2D"]
+collision_layer = 4
+script = ExtResource("1_6y6fd")
+
+[node name="Anvil" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3.68182, 3.73846)
+texture = ExtResource("2_uibou")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_yvtr8")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(1.90735e-06, -1.43051e-06)
+scale = Vector2(2, 2.4)
+
+[connection signal="area_entered" from="." to="." method="OnAreaEntered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnVisibleOnScreenNotifier2dScreenExited"]

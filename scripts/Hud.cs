@@ -3,16 +3,22 @@ using System;
 
 public partial class Hud : Control
 {
-	Label label;
+	Label scoreLabel;
+
+	Label gameOverLabel;
 
 	public override void _Ready()
 	{
 		base._Ready();
+		gameOverLabel = GetNode<Label>("CenterContainer/GameOver");
+		scoreLabel = GetNode<Label>("Score");
+	}
 
-		label = GetNode<Label>("Label");
+	public void OnGameOver() {
+		gameOverLabel.Visible = true;
 	}
 
 	public void OnScoreUpdate(int score) {
-		label.Text = $"Pontuação: {score}";
+		scoreLabel.Text = $"Pontuação: {score}";
 	}
 }

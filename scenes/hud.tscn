@@ -11,8 +11,21 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ahhtf")
 
-[node name="Label" type="Label" parent="."]
-layout_mode = 0
-offset_right = 40.0
+[node name="Score" type="Label" parent="."]
+layout_mode = 1
+offset_right = 60.0
 offset_bottom = 23.0
 text = "ai dalva"
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+offset_right = 1153.0
+offset_bottom = 647.0
+
+[node name="GameOver" type="Label" parent="CenterContainer"]
+visible = false
+layout_mode = 2
+text = "GAME OVER
+Pressione qualquer tecla para continuar."
+horizontal_alignment = 1
+vertical_alignment = 1
