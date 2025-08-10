@@ -1,8 +1,17 @@
-[gd_scene load_steps=2 format=3 uid="uid://biwv06tmcnwxs"]
+[gd_scene load_steps=3 format=3 uid="uid://biwv06tmcnwxs"]
 
 [ext_resource type="PackedScene" uid="uid://bt7caaywo0t52" path="res://scenes/Player.tscn" id="1_nnsk1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nnsk1"]
+size = Vector2(1149.5, 23)
 
 [node name="Node2D" type="Node2D"]
 
 [node name="Player" parent="." instance=ExtResource("1_nnsk1")]
 position = Vector2(514, 569)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(577.25, 659.5)
+shape = SubResource("RectangleShape2D_nnsk1")

@@ -24,6 +24,11 @@ project/assembly_name="fruit-drop-game"
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
 
+[global_group]
+
+Player="O jogador"
+Fruta="Entrei na feira da fruta pra ver o que a feira da fruta tem. Tinha laranja, morango e banana, só não tinha a jaca do meu bem."
+
 [input]
 
 ui_left={
