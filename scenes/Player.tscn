@@ -6,11 +6,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v6fml"]
 size = Vector2(128, 128)
 
-[node name="Player" type="CharacterBody2D" groups=["Player"]]
+[node name="Player" type="Area2D" groups=["Player"]]
 script = ExtResource("1_v6fml")
 
 [node name="Icon" type="Sprite2D" parent="."]
 texture = ExtResource("1_p0vlq")
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_v6fml")
+metadata/_edit_group_ = true

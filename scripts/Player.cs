@@ -1,6 +1,6 @@
 using Godot;
 
-public partial class Player : CharacterBody2D {
+public partial class Player : Area2D {
 	// Velocidade do jogador
 	private int movementSpeed = 400;
 
@@ -22,7 +22,7 @@ public partial class Player : CharacterBody2D {
 		}
 
 		velocity *= movementSpeed;
-		
+
 		Position += velocity * (float) delta;
 	}
 }
