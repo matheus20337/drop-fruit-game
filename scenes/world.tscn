@@ -1,17 +1,20 @@
-[gd_scene load_steps=3 format=3 uid="uid://biwv06tmcnwxs"]
+[gd_scene load_steps=4 format=3 uid="uid://biwv06tmcnwxs"]
 
 [ext_resource type="PackedScene" uid="uid://bt7caaywo0t52" path="res://scenes/Player.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://itlkfctjoyii" path="res://scenes/fruit.tscn" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://bx62bylacq0lg" path="res://scenes/hud.tscn" id="3_4wyf3"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nnsk1"]
-size = Vector2(1149.5, 23)
+[node name="Game" type="Node2D"]
 
-[node name="Node2D" type="Node2D"]
+[node name="HUD" parent="." instance=ExtResource("3_4wyf3")]
 
 [node name="Player" parent="." instance=ExtResource("1_nnsk1")]
 position = Vector2(514, 569)
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Fruit" parent="." instance=ExtResource("2_rwgxs")]
+position = Vector2(545, 29)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(577.25, 659.5)
-shape = SubResource("RectangleShape2D_nnsk1")
+[connection signal="ScoreUpdate" from="Player" to="HUD" method="OnScoreUpdate"]
+[connection signal="area_exited" from="Player" to="Player" method="_on_area_exited"]
+[connection signal="CollectedFruit" from="Fruit" to="Player" method="OnCollectFruit"]
+[connection signal="LostFruit" from="Fruit" to="Player" method="OnLostFruit"]

@@ -5,19 +5,31 @@ public partial class Player : Area2D {
 	[Export]
 	public int MovementSpeed { get; set; } = 400;
 
+	[Signal]
+	public delegate void ScoreUpdateEventHandler(int score);
+
 	// Pontuação do jogador, será usada no placar
-	public int score = 0;
+	private int score = 0;
+	public int Score {
+		get {
+			return score;
+		}
+		set {
+			score = (value >= 0) ? value : 0;
+			EmitSignal(SignalName.ScoreUpdate, score);
+		} 
+	}
 	// Nome do jogador, será usado no placar
-	public string name;
+	public string PlayerName { get; set; }
 
 	// Tamanho da tela
 	private Vector2 screenSize;
 
 	// Esta função é executada quando o jogador é instanciado.
-	public override void _Ready()
-	{
+	public override void _Ready() {
 		base._Ready();
 		screenSize = GetViewportRect().Size;
+		EmitSignal(SignalName.ScoreUpdate, score);
 	}
 
 	// Esta função é executada a cada frame. O valor [delta] é
@@ -48,5 +60,13 @@ public partial class Player : Area2D {
 			x: Mathf.Clamp(Position.X, 0, screenSize.X),
 			y: Mathf.Clamp(Position.Y, 0, screenSize.Y)
 		);
+	}
+
+	public void OnLostFruit(int score) {
+		Score -= score;
+	}
+
+	public void OnCollectFruit(int score) {
+		Score += score;
 	}
 }
