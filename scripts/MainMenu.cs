@@ -8,6 +8,6 @@ public partial class MainMenu : Control
 	}
 
 	public void OnLeaderboardPress() {
-
+		GetTree().ChangeSceneToFile("res://scenes/high_scores.tscn");
 	}
 }
