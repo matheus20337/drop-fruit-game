@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.Json;
 
 public partial class HighScoreManager : Node {
+	// Torna uma instância desta classe disponível em todo o projeto.
 	public static HighScoreManager Instance { get; private set; }
 	private const int maxScores = 10;
 	private const string savePath = "user://scores.json";
@@ -24,9 +25,11 @@ public partial class HighScoreManager : Node {
 
 		using FileAccess saveFile = FileAccess.Open(savePath, FileAccess.ModeFlags.Read);
 
+		// Lê o arquivo de pontuação e interpreta, se houver algum erro, descarta.
 		HighScores = JsonSerializer.Deserialize<List<HighScoreEntry>>(saveFile.GetAsText()) ?? [];
 	}
 
+	// Adiciona uma pontuação e depois organiza os top 10.
 	public void AddRecord(string name, int score) {
 		HighScores.Add(new HighScoreEntry(name, score));
 		SortAndTrim();
@@ -36,6 +39,7 @@ public partial class HighScoreManager : Node {
 		HighScores = [.. HighScores.OrderByDescending(entry => entry.Score).Take(maxScores)];
 	}
 
+	// Salva como JSON
 	public void SaveScores() {
 		using FileAccess saveFile = FileAccess.Open(savePath, FileAccess.ModeFlags.Write);
 

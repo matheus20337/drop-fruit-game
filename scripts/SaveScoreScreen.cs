@@ -16,12 +16,15 @@ public partial class SaveScoreScreen : MarginContainer
 	}
 
 	public void OnSave() {
+		// Se a caixa de nome estiver vazia, ignore!
 		name = nameTxtBox.Text;
 		if (name == "") {
 			GD.Print("Empty name!");
 			return;
 		}
 
+		// HighScoremanager.Instance é uma variável global que mantém a lista de
+		// Jogadores bons.
 		HighScoreManager.Instance.AddRecord(name, Score);
 		HighScoreManager.Instance.SaveScores();
 
