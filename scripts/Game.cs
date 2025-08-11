@@ -8,6 +8,8 @@ public partial class Game : Node2D
 
 	private bool itsSoOver = false;
 
+	private int finalScore = 0;
+
 	private Random rng = new();
 
 	private PackedScene fruitScene;
@@ -26,7 +28,7 @@ public partial class Game : Node2D
 	{
 		base._Input(@event);
 		if (itsSoOver && @event.IsPressed() && !@event.IsEcho()) {
-			GetTree().ReloadCurrentScene();
+			moveOn();
 		}
 	}
 
@@ -54,8 +56,10 @@ public partial class Game : Node2D
 
 		fruit.GlobalPosition = pos;
 
-		fruit.LostFruit += player.OnLostFruit;
-		fruit.CollectedFruit += player.OnCollectFruit;
+		if (!itsSoOver) {
+			fruit.LostFruit += player.OnLostFruit;
+			fruit.CollectedFruit += player.OnCollectFruit;
+		}
 
 		AddChild(fruit);
 	}
@@ -65,12 +69,29 @@ public partial class Game : Node2D
 
 		harmfulObject.GlobalPosition = pos;
 
-		harmfulObject.Collision += player.OnHarmfulCollision;
+		if (!itsSoOver) {
+			harmfulObject.Collision += player.OnHarmfulCollision;
+		}
 
 		AddChild(harmfulObject);
 	}
 
-	private void OnGameOver() {
+	private void OnGameOver(int finalScore) {
+		this.finalScore = finalScore;
 		itsSoOver = true;
+	}
+
+	private void moveOn() {
+		SaveScoreScreen scoreScreen = (SaveScoreScreen) GD.Load<PackedScene>("res://scenes/SaveScoreScreen.tscn").Instantiate();
+
+		scoreScreen.Score = finalScore;
+
+		SceneTree tree = GetTree();
+
+		Node curScene = tree.CurrentScene;
+		tree.Root.AddChild(scoreScreen);
+		tree.Root.RemoveChild(curScene);
+		tree.CurrentScene = scoreScreen;
+		curScene.QueueFree();
 	}
 }

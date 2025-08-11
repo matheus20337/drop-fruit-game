@@ -1,0 +1,38 @@
+[gd_scene load_steps=2 format=3 uid="uid://lj7ed2d8mun6"]
+
+[ext_resource type="Script" uid="uid://vixbyr14yu6o" path="res://scripts/SaveScoreScreen.cs" id="1_k5q8a"]
+
+[node name="MarginContainer" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_right = 150
+script = ExtResource("1_k5q8a")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+alignment = 1
+
+[node name="LabelNome" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Nome do jogador"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Nome" type="LineEdit" parent="VBoxContainer"]
+layout_mode = 2
+placeholder_text = "Nome"
+
+[node name="Save" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Salvar Pontuação"
+
+[node name="NotSave" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Não Salvar"
+
+[connection signal="pressed" from="VBoxContainer/Save" to="." method="OnSave"]
+[connection signal="pressed" from="VBoxContainer/NotSave" to="." method="OnNotSave"]

@@ -9,7 +9,7 @@ public partial class Player : Area2D {
 	public delegate void ScoreUpdateEventHandler(int score);
 
 	[Signal]
-	public delegate void GameOverEventHandler();
+	public delegate void GameOverEventHandler(int finalScore);
 
 	// Pontuação do jogador, será usada no placar
 	private int score = 0;
@@ -91,7 +91,7 @@ public partial class Player : Area2D {
 		//⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⣀⣀⣀⣀⣠⠴⠢⠦⠽⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 		//⣿⣿⣿⣷⡄⣀⡀⠈⠉⠋⢹⠋⠁⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 		//⠿⠿⠿⠿⠿⠦⠈⠀⠀⠀⠸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-		EmitSignal(SignalName.GameOver);
+		EmitSignal(SignalName.GameOver, Score);
 		QueueFree();
 	}
 

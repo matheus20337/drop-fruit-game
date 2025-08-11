@@ -14,7 +14,7 @@ public partial class Hud : Control
 		scoreLabel = GetNode<Label>("Score");
 	}
 
-	public void OnGameOver() {
+	public void OnGameOver(int finalScore) {
 		gameOverLabel.Visible = true;
 	}
 

@@ -15,6 +15,10 @@ run/main_scene="uid://cj13pg6c5lbu5"
 config/features=PackedStringArray("4.4", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+highScoreManager="*res://scripts/HighScoreManager.cs"
+
 [dotnet]
 
 project/assembly_name="fruit-drop-game"
